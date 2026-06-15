@@ -6,11 +6,13 @@ import io.cucumber.java.en.When;
 import org.assertj.core.api.Assertions;
 import website.core.driver.DriverManager;
 import website.pages.HomePage;
+import website.pages.SearchPage;
 
 import static website.utils.DriverUtils.getDriver;
 
 public class MyStepdefs {
     HomePage homePage = new HomePage();
+    SearchPage searchPage = new SearchPage();
 
     @Before
     public void setUp() {
@@ -36,5 +38,16 @@ public class MyStepdefs {
     @Then("Corresponding pages should be displayed")
     public void correspondingPagesShouldBeDisplayed() {
         Assertions.assertThat(!homePage.redirects.contains(false)).isTrue();
+    }
+
+    @When("User searches for {string}")
+    public void userSearchesFor(String item) {
+        homePage.searchItem(item);
+    }
+
+    @Then("Corresponding items should be displayed")
+    public void correspondingItemsShouldBeDisplayed() {
+        searchPage.searchForItemsInResults();
+        Assertions.assertThat(!searchPage.searchResults.isEmpty()).isTrue();
     }
 }
