@@ -6,6 +6,7 @@ import io.cucumber.java.en.When;
 import org.assertj.core.api.Assertions;
 import website.core.driver.DriverManager;
 import website.pages.HomePage;
+import website.pages.LoginPage;
 import website.pages.SearchPage;
 
 import static website.utils.DriverUtils.getDriver;
@@ -13,6 +14,7 @@ import static website.utils.DriverUtils.getDriver;
 public class MyStepdefs {
     HomePage homePage = new HomePage();
     SearchPage searchPage = new SearchPage();
+    LoginPage loginPage = new LoginPage();
 
     @Before
     public void setUp() {
@@ -49,5 +51,20 @@ public class MyStepdefs {
     public void correspondingItemsShouldBeDisplayed() {
         searchPage.searchForItemsInResults();
         Assertions.assertThat(!searchPage.searchResults.isEmpty()).isTrue();
+    }
+
+    @Given("User is on Login page")
+    public void userIsOnLoginPage() {
+        getDriver().get("https://portal.windwardrisk.com/Login");
+    }
+
+    @When("ser signs in with empty fields")
+    public void serSignsInWithEmptyFields() {
+        loginPage.signInWithEmptyFields();
+    }
+
+    @Then("Inline Errors should be displayed")
+    public void inlineErrorsShouldBeDisplayed() {
+        Assertions.assertThat(!loginPage.getInlineErrors().contains(false)).isTrue();
     }
 }
